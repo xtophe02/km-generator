@@ -1,0 +1,16 @@
+services:
+  streamlit-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./office_locations.db:/app/office_locations.db
+      - ./app:/app/app  # Mount app directory for development
+      - ./manage_transparent.png:/app/manage.png  # Logo image (transparent)
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GOOGLE_MAPS_API_KEY=${GOOGLE_MAPS_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL}
+    restart: unless-stopped
